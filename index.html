@@ -3,837 +3,1314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crystal Event Center | Tucson's Premier Ballroom & Event Venue</title>
-  <meta name="description" content="Crystal Event Center at 610 W Prince Rd, Tucson, AZ. Elegant ballroom for weddings, quinceañeras, corporate events & private celebrations. Rated 4.4★ across 130+ reviews." />
+  <title>Crystal Event Center — Tucson's Luxury Ballroom & Celebration Venue</title>
+  <meta name="description" content="Crystal Event Center at 610 W Prince Rd, Tucson, AZ. A grand crystal-lit ballroom for weddings, quinceañeras, galas & private celebrations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --obsidian: #0B0D12;
-      --obsidian-soft: #131720;
-      --obsidian-card: #181D29;
-      --ivory: #FAF7F2;
-      --ivory-muted: #EFE9DF;
-      --gold: #D4AF6A;
-      --gold-light: #E9CE93;
-      --gold-dark: #A6833E;
-      --text-light: #F7F4EE;
-      --text-muted: #B6B9C4;
-      --text-dark: #1A1D24;
-      --border-gold: rgba(212, 175, 106, 0.28);
-      --shadow-luxury: 0 24px 60px rgba(0, 0, 0, 0.45);
-      --radius: 14px;
+      --bg-dark: #090A0E;
+      --bg-dark-2: #11131A;
+      --bg-cream: #F6F1E9;
+      --bg-cream-2: #EDE5D8;
+      --gold: #C8A464;
+      --gold-bright: #E8CFA0;
+      --gold-dim: rgba(200, 164, 100, 0.25);
+      --ink-light: #F7F4EE;
+      --ink-muted: #A9ABB6;
+      --ink-dark: #161513;
+      --ink-dark-muted: #5C574F;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--obsidian);
-      color: var(--text-light);
-      line-height: 1.65;
+      font-family: var(--sans);
+      background: var(--bg-dark);
+      color: var(--ink-light);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-
-    h1, h2, h3, h4, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    img { display: block; max-width: 100%; }
 
-    /* Subtle top concept ribbon */
-    .preview-ribbon {
-      background: linear-gradient(90deg, #171B26, #241F17, #171B26);
-      border-bottom: 1px solid var(--border-gold);
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
+    /* ============================================================
+       1. CINEMATIC CURTAIN PRELOADER
+       ============================================================ */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #07080B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    .preloader.done {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    .preloader-word {
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 400;
+      letter-spacing: 0.32em;
+      color: var(--gold-bright);
       text-transform: uppercase;
-      color: var(--gold-light);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .preloader-line {
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      animation: expandLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .preloader-sub {
+      font-size: 10px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    @keyframes expandLine { to { width: 180px; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Sticky Navbar */
+    /* ============================================================
+       2. FLOATING GLASS NAVBAR
+       ============================================================ */
     .navbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background: rgba(11, 13, 18, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 24px;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding: 22px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      transition: all 0.4s ease;
     }
-    .brand {
+    .navbar.scrolled {
+      padding: 14px 40px;
+      background: rgba(9, 10, 14, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(200, 164, 100, 0.16);
+    }
+    .nav-brand {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1;
     }
-    .brand-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      color: var(--gold-light);
-      text-transform: uppercase;
-    }
-    .brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .nav-links a:hover { color: var(--gold-light); transition: color 0.2s; }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .lang-toggle {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      padding: 3px;
-    }
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .lang-btn.active {
-      background: var(--gold);
-      color: var(--obsidian);
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.25s ease;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-      color: #0E1016;
-      box-shadow: 0 8px 28px rgba(212, 175, 106, 0.28);
-    }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(212, 175, 106, 0.42);
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(212, 175, 106, 0.45);
-      color: var(--text-light);
-    }
-    .btn-outline:hover {
-      background: rgba(212, 175, 106, 0.12);
-      border-color: var(--gold-light);
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      min-height: 86vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 96px 24px 84px;
-      background:
-        linear-gradient(180deg, rgba(11, 13, 18, 0.62) 0%, rgba(11, 13, 18, 0.48) 45%, rgba(11, 13, 18, 0.94) 100%),
-        url('hero-ballroom.jpg') center/cover no-repeat;
-    }
-    .hero-content {
-      max-width: 840px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(11, 13, 18, 0.72);
-      border: 1px solid var(--border-gold);
-      font-size: 12.5px;
-      color: var(--gold-light);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-      backdrop-filter: blur(8px);
-    }
-    .hero h1 {
-      font-size: clamp(42px, 6.2vw, 76px);
-      line-height: 1.06;
-      color: #FFFFFF;
-      margin-bottom: 20px;
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--gold-light);
-      font-weight: 500;
-    }
-    .hero p {
-      font-size: clamp(16px, 2vw, 19px);
-      color: #E4E1DA;
-      max-width: 650px;
-      margin: 0 auto 36px;
-      font-weight: 300;
-    }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 44px;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 20px 24px;
-      background: rgba(19, 23, 32, 0.78);
-      border: 1px solid rgba(212, 175, 106, 0.25);
-      border-radius: var(--radius);
-      backdrop-filter: blur(12px);
-    }
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--gold-light);
-      line-height: 1.1;
-    }
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Sections */
-    .section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 88px 24px;
-    }
-    .section-header {
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 54px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 11.5px;
+    .nav-brand span:first-child {
+      font-family: var(--serif);
+      font-size: 23px;
       font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
+      color: var(--gold-bright);
     }
-    .section-header h2 {
-      font-size: clamp(32px, 4.2vw, 50px);
-      line-height: 1.12;
-      color: #FFFFFF;
-      margin-bottom: 14px;
+    .nav-brand span:last-child {
+      font-size: 9px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 238, 0.65);
+      margin-top: 4px;
     }
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 15.5px;
+    .nav-menu {
+      display: flex;
+      gap: 34px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 238, 0.82);
+    }
+    .nav-menu a { position: relative; padding-bottom: 4px; }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 1px;
+      background: var(--gold-bright);
+      transition: width 0.3s ease;
+    }
+    .nav-menu a:hover { color: var(--gold-bright); }
+    .nav-menu a:hover::after { width: 100%; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lang-pill {
+      display: inline-flex;
+      border: 1px solid rgba(232, 207, 160, 0.3);
+      border-radius: 999px;
+      padding: 2px;
+      background: rgba(9, 10, 14, 0.45);
+    }
+    .lang-pill button {
+      background: transparent;
+      border: none;
+      color: rgba(247, 244, 238, 0.7);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .lang-pill button.active {
+      background: var(--gold-bright);
+      color: var(--bg-dark);
+    }
+    .btn-luxe {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #E8CFA0 0%, #C8A464 55%, #A68240 100%);
+      color: #0B0C10;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-luxe:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(200, 164, 100, 0.38);
+      filter: brightness(1.06);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid rgba(232, 207, 160, 0.45);
+      background: rgba(9, 10, 14, 0.35);
+      color: var(--ink-light);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold-bright);
+      background: rgba(200, 164, 100, 0.14);
     }
 
-    /* Event Cards Grid */
-    .events-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-    .event-card {
-      background: linear-gradient(180deg, var(--obsidian-card), var(--obsidian-soft));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius);
-      padding: 30px 24px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .event-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-gold);
-    }
-    .event-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(212, 175, 106, 0.12);
-      border: 1px solid rgba(212, 175, 106, 0.3);
+    /* ============================================================
+       3. FULL-VIEWPORT CINEMATIC HERO + CRYSTAL PARTICLES
+       ============================================================ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      margin-bottom: 20px;
-      color: var(--gold-light);
+      text-align: center;
+      overflow: hidden;
     }
-    .event-card h3 {
-      font-size: 24px;
+    .hero-bg {
+      position: absolute;
+      inset: -4%;
+      background: url('hero-ballroom.jpg') center/cover no-repeat;
+      animation: kenBurns 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      100% { transform: scale(1.09) translate3d(-1%, -1.5%, 0); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(9, 10, 14, 0.22) 0%, rgba(9, 10, 14, 0.72) 72%, rgba(9, 10, 14, 0.96) 100%),
+        linear-gradient(180deg, rgba(9, 10, 14, 0.58) 0%, rgba(9, 10, 14, 0.18) 45%, rgba(9, 10, 14, 0.95) 100%);
+    }
+    #sparkleCanvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 960px;
+      padding: 0 24px;
+      margin-top: 32px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 24px;
+    }
+    .hero-kicker::before, .hero-kicker::after {
+      content: '';
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(48px, 7.6vw, 102px);
+      font-weight: 300;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
       color: #FFFFFF;
-      margin-bottom: 10px;
+      margin-bottom: 24px;
+      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
     }
-    .event-card p {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-bright);
+    }
+    .hero-desc {
+      font-size: clamp(14px, 1.5vw, 17px);
+      font-weight: 300;
+      color: rgba(247, 244, 238, 0.86);
+      max-width: 600px;
+      margin: 0 auto 38px;
+      line-height: 1.8;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(232, 207, 160, 0.75);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(180deg, var(--gold-bright), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
     }
 
-    /* Showcase Split Section */
-    .showcase {
-      background: var(--obsidian-soft);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    /* ============================================================
+       4. EDITORIAL GOLD MARQUEE TICKER
+       ============================================================ */
+    .marquee-bar {
+      background: #0D0F15;
+      border-top: 1px solid rgba(200, 164, 100, 0.22);
+      border-bottom: 1px solid rgba(200, 164, 100, 0.22);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
     }
-    .split {
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-track span {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: italic;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      padding: 0 28px;
+    }
+    .marquee-track span.dot {
+      font-style: normal;
+      font-size: 10px;
+      color: var(--gold);
+      padding: 0;
+      align-self: center;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       5. WARM SILK CREAM EDITORIAL SECTION (INTERACTIVE EVENTS)
+       ============================================================ */
+    .cream-section {
+      background: var(--bg-cream);
+      color: var(--ink-dark);
+      padding: 112px 24px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .editorial-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 64px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+    }
+    .eyebrow-dark {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #8F6D32;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .editorial-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 400;
+      line-height: 1.04;
+      color: var(--ink-dark);
+    }
+    .editorial-head h2 em { font-style: italic; color: #8F6D32; }
+    .editorial-head p {
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink-dark-muted);
+    }
+
+    .exp-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 56px;
       align-items: center;
     }
-    .photo-frame {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-gold);
-      box-shadow: var(--shadow-luxury);
+    .exp-list {
+      display: flex;
+      flex-direction: column;
     }
-    .photo-frame img {
+    .exp-item {
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .exp-item:first-child { border-top: 1px solid rgba(22, 21, 19, 0.12); }
+    .exp-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .exp-num {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-style: italic;
+      color: #9A7738;
+      margin-right: 16px;
+    }
+    .exp-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 500;
+      color: rgba(22, 21, 19, 0.45);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .exp-item.active .exp-title, .exp-item:hover .exp-title {
+      color: var(--ink-dark);
+      transform: translateX(8px);
+    }
+    .exp-arrow {
+      font-size: 18px;
+      color: #9A7738;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.3s ease;
+    }
+    .exp-item.active .exp-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .exp-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, margin-top 0.3s ease;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-dark-muted);
+      padding-left: 36px;
+    }
+    .exp-item.active .exp-body {
+      max-height: 160px;
+      margin-top: 12px;
+    }
+
+    .exp-visual {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.6;
+      box-shadow: 0 32px 70px rgba(22, 21, 19, 0.18);
+    }
+    .exp-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      aspect-ratio: 4/3;
-      transition: transform 0.6s ease;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
-    .photo-frame:hover img { transform: scale(1.03); }
-    .feature-list {
-      list-style: none;
-      display: grid;
-      gap: 16px;
-      margin: 28px 0 34px;
-    }
-    .feature-list li {
+    .exp-visual:hover img { transform: scale(1.04); }
+    .exp-caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      padding: 18px 22px;
+      background: rgba(9, 10, 14, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 207, 160, 0.28);
+      color: var(--ink-light);
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-    }
-    .check-dot {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(212, 175, 106, 0.16);
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      margin-top: 2px;
-    }
-    .feature-list strong {
-      display: block;
-      color: #FFFFFF;
-      font-size: 14.5px;
-      margin-bottom: 2px;
-    }
-    .feature-list span {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    /* Open House Banner */
-    .open-house {
-      background: linear-gradient(135deg, rgba(212, 175, 106, 0.14), rgba(19, 23, 32, 0.95));
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 40px 44px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 28px;
-      margin-top: 20px;
+      align-items: center;
+      gap: 12px;
     }
-    .open-house h3 {
-      font-size: 34px;
-      color: #FFFFFF;
-      margin-bottom: 6px;
-    }
-    .open-house p {
-      color: #DCD8CE;
-      font-size: 15px;
-      max-width: 600px;
-    }
-
-    /* Testimonials */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .review-card {
-      background: var(--obsidian-card);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-    }
-    .stars { color: var(--gold-light); letter-spacing: 2px; font-size: 14px; margin-bottom: 14px; }
-    .review-card p { font-size: 14.5px; color: #DFDDD7; font-style: italic; margin-bottom: 18px; }
-    .reviewer { font-size: 12.5px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-
-    /* Inquiry Form Section */
-    .booking-section {
-      background: linear-gradient(180deg, var(--obsidian) 0%, #0F131C 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .booking-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 48px;
-      align-items: start;
-    }
-    .info-card {
-      background: var(--obsidian-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 34px 30px;
-    }
-    .info-item {
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .info-item:last-child { border-bottom: none; }
-    .info-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    .info-value {
-      font-size: 15.5px;
-      color: #FFFFFF;
+    .exp-caption strong {
+      font-family: var(--serif);
+      font-size: 22px;
       font-weight: 500;
+      color: var(--gold-bright);
     }
-    .form-card {
-      background: var(--obsidian-card);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
-      padding: 36px 32px;
-      box-shadow: var(--shadow-luxury);
+    .exp-caption span {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 238, 0.75);
     }
-    .form-grid {
+
+    /* ============================================================
+       6. INTERACTIVE LIGHTING & ATMOSPHERE DESIGNER (WOW SECTION)
+       ============================================================ */
+    .mood-section {
+      position: relative;
+      padding: 112px 24px;
+      background: var(--bg-dark);
+      overflow: hidden;
+    }
+    .mood-stage {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 164, 100, 0.28);
+      min-height: 540px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
     }
-    .field { display: flex; flex-direction: column; gap: 7px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #D7D5CE;
+    .mood-photo-wrap {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
     }
-    .field input, .field select, .field textarea {
+    .mood-photo-wrap img {
       width: 100%;
-      padding: 13px 15px;
-      background: #0D1017;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      color: #FFFFFF;
-      font-family: inherit;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.7s ease, transform 0.7s ease;
+    }
+    .mood-tint {
+      position: absolute;
+      inset: 0;
+      transition: background 0.7s ease;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+    .mood-photo-wrap.mood-gold .mood-tint { background: radial-gradient(circle, rgba(232, 195, 110, 0.45), rgba(140, 95, 25, 0.35)); }
+    .mood-photo-wrap.mood-rose .mood-tint { background: radial-gradient(circle, rgba(244, 143, 177, 0.55), rgba(136, 14, 79, 0.45)); }
+    .mood-photo-wrap.mood-rose img { filter: hue-rotate(-24deg) saturate(1.18); }
+    .mood-photo-wrap.mood-midnight .mood-tint { background: radial-gradient(circle, rgba(96, 165, 250, 0.55), rgba(15, 23, 66, 0.62)); }
+    .mood-photo-wrap.mood-midnight img { filter: hue-rotate(175deg) saturate(1.15) contrast(1.06); }
+
+    .mood-controls {
+      padding: 52px 48px;
+      background: linear-gradient(145deg, #131620, #0C0E14);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow-gold {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .mood-controls h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+    .mood-controls h2 em { font-style: italic; color: var(--gold-bright); }
+    .mood-controls p {
       font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      margin-bottom: 30px;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--gold);
+    .mood-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
     }
-    .form-success {
+    .mood-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-light);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .mood-btn.active {
+      border-color: var(--gold-bright);
+      background: rgba(200, 164, 100, 0.18);
+      color: #fff;
+    }
+    .swatch {
+      width: 11px; height: 11px; border-radius: 50%; display: inline-block;
+    }
+    .slider-box {
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      margin-bottom: 28px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .slider-top span { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); }
+    .slider-top strong { font-family: var(--serif); font-size: 28px; color: var(--gold-bright); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .layout-note {
+      font-size: 12.5px;
+      color: var(--gold-bright);
+      margin-top: 10px;
+    }
+
+    /* ============================================================
+       7. BENTO GALLERY WITH FULLSCREEN LIGHTBOX
+       ============================================================ */
+    .gallery-section {
+      padding: 20px 24px 112px;
+      background: var(--bg-dark);
+    }
+    .bento {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 320px 300px;
+      gap: 18px;
+    }
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(200, 164, 100, 0.18);
+      cursor: zoom-in;
+    }
+    .bento-card.tall { grid-row: span 2; }
+    .bento-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bento-card:hover img { transform: scale(1.06); }
+    .bento-label {
+      position: absolute;
+      left: 20px; bottom: 18px;
+      padding: 8px 16px;
+      background: rgba(9, 10, 14, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 207, 160, 0.25);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(5, 6, 9, 0.94);
+      backdrop-filter: blur(12px);
       display: none;
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #BBF7D0;
-      font-size: 14px;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 88vh;
+      max-width: 92vw;
+      border: 1px solid var(--gold-dim);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
     }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 36px 24px;
+    /* ============================================================
+       8. TUESDAY OPEN HOUSE + LIVE COUNTDOWN + REVIEWS
+       ============================================================ */
+    .openhouse-band {
+      background: linear-gradient(135deg, #161310 0%, #0D0F16 55%, #19140E 100%);
+      border-top: 1px solid rgba(200, 164, 100, 0.24);
+      border-bottom: 1px solid rgba(200, 164, 100, 0.24);
+      padding: 96px 24px;
+    }
+    .oh-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .oh-grid h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.8vw, 58px);
+      font-weight: 400;
+      line-height: 1.06;
+      margin-bottom: 16px;
+    }
+    .oh-grid h2 em { font-style: italic; color: var(--gold-bright); }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .cd-box {
+      padding: 24px 12px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(200, 164, 100, 0.28);
+      border-radius: 6px;
     }
-    footer a { color: var(--gold-light); }
+    .cd-num {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 500;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .cd-lbl {
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
 
-    /* Responsive */
-    @media (max-width: 980px) {
-      .events-grid { grid-template-columns: repeat(2, 1fr); }
-      .split, .booking-grid, .reviews-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    /* Editorial Reviews on Cream */
+    .reviews-band {
+      background: var(--bg-cream);
+      color: var(--ink-dark);
+      padding: 96px 24px;
     }
-    @media (max-width: 620px) {
-      .events-grid, .form-grid, .hero-stats { grid-template-columns: 1fr; }
-      .open-house { padding: 28px 22px; }
-      .form-card, .info-card { padding: 24px 20px; }
-      .brand-title { font-size: 19px; }
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 48px;
+    }
+    .quote-col {
+      border-top: 1px solid rgba(22, 21, 19, 0.16);
+      padding-top: 26px;
+    }
+    .quote-stars { color: #9A7738; letter-spacing: 3px; font-size: 13px; margin-bottom: 16px; }
+    .quote-col blockquote {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.48;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+    }
+    .quote-author {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-dark-muted);
+    }
+
+    /* ============================================================
+       9. BOOKING FORM + TUCSON MAP
+       ============================================================ */
+    .book-section {
+      background: var(--bg-dark);
+      padding: 112px 24px 88px;
+    }
+    .book-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 52px;
+      align-items: start;
+    }
+    .map-frame {
+      margin-top: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 164, 100, 0.28);
+      height: 250px;
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(85%) invert(92%) contrast(92%);
+    }
+    .contact-rows {
+      margin-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .contact-row {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+    .contact-row span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      align-self: center;
+    }
+
+    .book-card {
+      background: var(--bg-dark-2);
+      border: 1px solid rgba(200, 164, 100, 0.28);
+      padding: 44px 40px;
+      border-radius: 6px;
+    }
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .f-group { display: flex; flex-direction: column; gap: 8px; }
+    .f-group.full { grid-column: 1 / -1; }
+    .f-group label {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .f-group input, .f-group select, .f-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: #090A0E;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .f-group input:focus, .f-group select:focus, .f-group textarea:focus {
+      border-color: var(--gold-bright);
+    }
+    .success-toast {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 20px;
+      background: rgba(200, 164, 100, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #06070A;
+      border-top: 1px solid rgba(200, 164, 100, 0.15);
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    footer a { color: var(--gold-bright); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .navbar { padding: 16px 20px; }
+      .navbar.scrolled { padding: 12px 20px; }
+      .nav-menu { display: none; }
+      .exp-grid, .mood-stage, .oh-grid, .quotes-grid, .book-grid, .bento {
+        grid-template-columns: 1fr;
+      }
+      .bento { grid-template-rows: auto; }
+      .bento-card.tall { grid-row: auto; height: 320px; }
+      .bento-card { height: 260px; }
+      .mood-controls { padding: 36px 24px; }
+      .book-card { padding: 28px 22px; }
+    }
+    @media (max-width: 600px) {
+      .form-2col { grid-template-columns: 1fr; }
+      .countdown { grid-template-columns: repeat(2, 1fr); }
+      .nav-right .btn-luxe { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="preview-ribbon" data-en="Custom Website Concept Prepared Exclusively for Crystal Event Center • Tucson, AZ" data-es="Concepto Web Exclusivo Preparado para Crystal Event Center • Tucson, AZ">
-    Custom Website Concept Prepared Exclusively for Crystal Event Center • Tucson, AZ
+  <!-- 1. Cinematic Curtain Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-word">Crystal</div>
+    <div class="preloader-line"></div>
+    <div class="preloader-sub">Event Center • Tucson, Arizona</div>
   </div>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-title">Crystal Event Center</span>
-        <span class="brand-sub">Tucson, Arizona</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#events" data-en="Events" data-es="Eventos">Events</a>
-        <a href="#venue" data-en="The Ballroom" data-es="El Salón">The Ballroom</a>
-        <a href="#reviews" data-en="Reviews" data-es="Reseñas">Reviews</a>
-        <a href="#book" data-en="Check Availability" data-es="Disponibilidad">Check Availability</a>
+  <!-- 2. Floating Glass Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand">
+      <span>Crystal</span>
+      <span>Event Center • Tucson</span>
+    </a>
+    <div class="nav-menu">
+      <a href="#occasions" data-en="Occasions" data-es="Eventos">Occasions</a>
+      <a href="#atmosphere" data-en="Atmosphere" data-es="Ambiente">Atmosphere</a>
+      <a href="#gallery" data-en="Gallery" data-es="Galería">Gallery</a>
+      <a href="#openhouse" data-en="Open House" data-es="Casa Abierta">Open House</a>
+      <a href="#reserve" data-en="Reserve" data-es="Reservar">Reserve</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-pill">
+        <button class="active" onclick="setLang('en', this)">EN</button>
+        <button onclick="setLang('es', this)">ES</button>
       </div>
-
-      <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
-          <button class="lang-btn" onclick="setLang('es', this)">ES</button>
-        </div>
-        <a href="#book" class="btn btn-gold" data-en="Book a Tour" data-es="Agendar Visita">Book a Tour</a>
-      </div>
+      <a href="#reserve" class="btn-luxe" data-en="Book a Tour" data-es="Agendar Visita">Book a Tour</a>
     </div>
   </nav>
 
-  <!-- Hero -->
+  <!-- 3. Full-Viewport Cinematic Hero -->
   <header class="hero">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span>★ 4.4 Rated in Tucson</span>
-        <span>•</span>
-        <span>610 W Prince Rd</span>
-      </div>
-      <h1 data-en="Where Tucson Celebrates <em>Unforgettable</em> Moments" data-es="Donde Tucson Celebra Momentos <em>Inolvidables</em>">
-        Where Tucson Celebrates <em>Unforgettable</em> Moments
-      </h1>
-      <p data-en="An elegant, spacious crystal-lit ballroom designed for weddings, quinceañeras, receptions, and private celebrations — with convenient secure parking and flexible late-evening hours."
-         data-es="Un salón elegante y espacioso con iluminación cristalina diseñado para bodas, quinceañeras, recepciones y celebraciones privadas — con estacionamiento seguro y horarios flexibles.">
-        An elegant, spacious crystal-lit ballroom designed for weddings, quinceañeras, receptions, and private celebrations — with convenient secure parking and flexible late-evening hours.
-      </p>
-      <div class="hero-cta">
-        <a href="#book" class="btn btn-gold" data-en="Check Your Event Date" data-es="Consultar Fecha Disponible">Check Your Event Date</a>
-        <a href="#open-house" class="btn btn-outline" data-en="Tuesday Open House • 5:30 PM" data-es="Casa Abierta Martes • 5:30 PM">Tuesday Open House • 5:30 PM</a>
-      </div>
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <canvas id="sparkleCanvas"></canvas>
 
-      <div class="hero-stats">
-        <div>
-          <div class="stat-num">4.4 ★</div>
-          <div class="stat-label" data-en="130+ Verified Guest Reviews" data-es="130+ Reseñas Verificadas">130+ Verified Guest Reviews</div>
-        </div>
-        <div>
-          <div class="stat-num">Tue 5:30 PM</div>
-          <div class="stat-label" data-en="Weekly Open House Tours" data-es="Visitas Abiertas Cada Martes">Weekly Open House Tours</div>
-        </div>
-        <div>
-          <div class="stat-num">100% Private</div>
-          <div class="stat-label" data-en="Dedicated Ballroom & Secure Parking" data-es="Salón Privado y Estacionamiento Seguro">Dedicated Ballroom & Secure Parking</div>
-        </div>
+    <div class="hero-inner">
+      <div class="hero-kicker">Tucson, Arizona • 610 W Prince Rd • 4.4 ★ (130+ Reviews)</div>
+      <h1 data-en="An Unforgettable<br/><em>Crystal</em> Stage" data-es="Un Escenario de<br/><em>Cristal</em> Inolvidable">
+        An Unforgettable<br/><em>Crystal</em> Stage
+      </h1>
+      <p class="hero-desc"
+         data-en="Tucson's premier private ballroom for weddings, quinceañeras, and milestone celebrations — bathed in warm chandelier light with spacious dance floors and secure private parking."
+         data-es="El salón privado más elegante de Tucson para bodas, quinceañeras y grandes celebraciones — bañado en luz de candelabros con amplia pista de baile y estacionamiento seguro.">
+        Tucson's premier private ballroom for weddings, quinceañeras, and milestone celebrations — bathed in warm chandelier light with spacious dance floors and secure private parking.
+      </p>
+      <div class="hero-buttons">
+        <a href="#reserve" class="btn-luxe" data-en="Check Your Date" data-es="Consultar Fecha">Check Your Date</a>
+        <a href="#atmosphere" class="btn-ghost" data-en="Preview Lighting" data-es="Ver Iluminación">Preview Lighting</a>
       </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
     </div>
   </header>
 
-  <!-- Signature Events -->
-  <section id="events" class="section">
-    <div class="section-header">
-      <span class="eyebrow" data-en="Tailored To Every Occasion" data-es="Ideal Para Cada Ocasión">Tailored To Every Occasion</span>
-      <h2 data-en="Host Your Signature Celebration" data-es="Celebra Tu Evento Especial">Host Your Signature Celebration</h2>
-      <p data-en="Whether you're planning an intimate reception or a grand family milestone, our versatile Tucson ballroom adapts seamlessly to your vision."
-         data-es="Ya sea una recepción íntima o una gran celebración familiar, nuestro salón en Tucson se adapta perfectamente a tu visión.">
-        Whether you're planning an intimate reception or a grand family milestone, our versatile Tucson ballroom adapts seamlessly to your vision.
-      </p>
+  <!-- 4. Editorial Gold Marquee -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>Weddings & Receptions</span><span class="dot">◆</span>
+      <span>Quinceañeras & Sweet 16</span><span class="dot">◆</span>
+      <span>Tuesday Open House 5:30 PM</span><span class="dot">◆</span>
+      <span>610 W Prince Rd, Tucson AZ</span><span class="dot">◆</span>
+      <span>Private Galas & Celebrations</span><span class="dot">◆</span>
+      <span>Weddings & Receptions</span><span class="dot">◆</span>
+      <span>Quinceañeras & Sweet 16</span><span class="dot">◆</span>
+      <span>Tuesday Open House 5:30 PM</span><span class="dot">◆</span>
+      <span>610 W Prince Rd, Tucson AZ</span><span class="dot">◆</span>
+      <span>Private Galas & Celebrations</span><span class="dot">◆</span>
     </div>
+  </div>
 
-    <div class="events-grid">
-      <div class="event-card">
-        <div class="event-icon">✦</div>
-        <h3 data-en="Weddings & Receptions" data-es="Bodas y Recepciones">Weddings & Receptions</h3>
-        <p data-en="Grand crystal ambiance, spacious dance floor, and customizable layouts for your ceremony, dinner, and late-night celebration."
-           data-es="Ambiente elegante con candelabros, amplia pista de baile y distribución personalizable para tu gran noche.">
-          Grand crystal ambiance, spacious dance floor, and customizable layouts for your ceremony, dinner, and late-night celebration.
-        </p>
-      </div>
-      <div class="event-card">
-        <div class="event-icon">♛</div>
-        <h3 data-en="Quinceañeras & Sweet 16s" data-es="Quinceañeras y Sweet 16">Quinceañeras & Sweet 16s</h3>
-        <p data-en="A glamorous stage for her grand entrance, waltz, and family banquet — designed to shine in every photo and video."
-           data-es="El escenario perfecto para su gran entrada, vals y banquete familiar — diseñado para lucir increíble en cada foto.">
-          A glamorous stage for her grand entrance, waltz, and family banquet — designed to shine in every photo and video.
-        </p>
-      </div>
-      <div class="event-card">
-        <div class="event-icon">◈</div>
-        <h3 data-en="Private Parties & Anniversaries" data-es="Fiestas Privadas y Aniversarios">Private Parties & Anniversaries</h3>
-        <p data-en="Milestone birthdays, baby showers, graduations, and family reunions with flexible evening hours and welcoming hospitality."
-           data-es="Cumpleaños, baby showers, graduaciones y reuniones familiares con horarios flexibles y atención cálida.">
-          Milestone birthdays, baby showers, graduations, and family reunions with flexible evening hours and welcoming hospitality.
-        </p>
-      </div>
-      <div class="event-card">
-        <div class="event-icon">❖</div>
-        <h3 data-en="Corporate & Community Events" data-es="Eventos Corporativos y Comunitarios">Corporate & Community Events</h3>
-        <p data-en="Banquets, holiday galas, expos, and local community gatherings with effortless access right off W Prince Rd."
-           data-es="Banquetes, galas de fin de año, expos y encuentros comunitarios con fácil acceso en W Prince Rd.">
-          Banquets, holiday galas, expos, and local community gatherings with effortless access right off W Prince Rd.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Venue Showcase -->
-  <section id="venue" class="showcase">
-    <div class="section">
-      <div class="split">
-        <div class="photo-frame">
-          <img src="wedding-setup.jpg" alt="Crystal Event Center luxury banquet table setting in Tucson" />
-        </div>
+  <!-- 5. Warm Silk Cream Editorial: Interactive Occasions -->
+  <section id="occasions" class="cream-section">
+    <div class="container">
+      <div class="editorial-head reveal">
         <div>
-          <span class="eyebrow" data-en="The Crystal Experience" data-es="La Experiencia Crystal">The Crystal Experience</span>
-          <h2 class="serif" style="font-size: clamp(32px, 4vw, 46px); line-height: 1.12; color: #fff; margin-bottom: 14px;"
-              data-en="Elegance Without The Stress" data-es="Elegancia Sin Estrés">
-            Elegance Without The Stress
+          <span class="eyebrow-dark" data-en="Curated Celebrations" data-es="Celebraciones Exclusivas">Curated Celebrations</span>
+          <h2 data-en="Designed For Life's<br/><em>Grandest</em> Nights" data-es="Diseñado Para Tus<br/>Noches <em>Más Grandes</em>">
+            Designed For Life's<br/><em>Grandest</em> Nights
           </h2>
-          <p style="color: var(--text-muted); font-size: 15.5px;"
-             data-en="Guests across Tucson love Crystal Event Center for its spotless interior, timeless crystal atmosphere, and smooth event flow from arrival to last dance."
-             data-es="Familias de todo Tucson eligen Crystal Event Center por su interior impecable, ambiente elegante y excelente organización de principio a fin.">
-            Guests across Tucson love Crystal Event Center for its spotless interior, timeless crystal atmosphere, and smooth event flow from arrival to last dance.
-          </p>
-
-          <ul class="feature-list">
-            <li>
-              <span class="check-dot">✓</span>
-              <div>
-                <strong data-en="Spacious, Spotless Main Ballroom" data-es="Salón Principal Amplio e Impecable">Spacious, Spotless Main Ballroom</strong>
-                <span data-en="Open floor plan with generous room for dining tables, sweetheart stage, DJ/band, and dancing."
-                      data-es="Espacio abierto para mesas de banquete, mesa principal, DJ o banda en vivo y pista de baile.">
-                  Open floor plan with generous room for dining tables, sweetheart stage, DJ/band, and dancing.
-                </span>
-              </div>
-            </li>
-            <li>
-              <span class="check-dot">✓</span>
-              <div>
-                <strong data-en="Dedicated Secure Parking" data-es="Estacionamiento Privado y Seguro">Dedicated Secure Parking</strong>
-                <span data-en="Convenient, well-lit parking right on-site at 610 W Prince Rd so every guest arrives comfortably."
-                      data-es="Estacionamiento cómodo y seguro en 610 W Prince Rd para la tranquilidad de todos tus invitados.">
-                  Convenient, well-lit parking right on-site at 610 W Prince Rd so every guest arrives comfortably.
-                </span>
-              </div>
-            </li>
-            <li>
-              <span class="check-dot">✓</span>
-              <div>
-                <strong data-en="Flexible Late-Evening Celebrations" data-es="Horarios Flexibles Hasta Tarde">Flexible Late-Evening Celebrations</strong>
-                <span data-en="Celebrate without feeling rushed — ideal for weekend weddings, quinceañeras, and evening galas."
-                      data-es="Celebra sin prisas — ideal para bodas de fin de semana, quinceañeras y fiestas nocturnas.">
-                  Celebrate without feeling rushed — ideal for weekend weddings, quinceañeras, and evening galas.
-                </span>
-              </div>
-            </li>
-          </ul>
-
-          <a href="#book" class="btn btn-gold" data-en="Request Pricing & Packages" data-es="Solicitar Precios y Paquetes">Request Pricing & Packages</a>
         </div>
-      </div>
-
-      <!-- Tuesday Open House Callout -->
-      <div id="open-house" class="open-house" style="margin-top: 64px;">
-        <div>
-          <span class="eyebrow" style="margin-bottom: 6px;" data-en="Walk Through The Ballroom In Person" data-es="Conoce El Salón En Persona">Walk Through The Ballroom In Person</span>
-          <h3 data-en="Join Our Tuesday Open House" data-es="Visítanos en Nuestra Casa Abierta">Join Our Tuesday Open House</h3>
-          <p data-en="Every Tuesday from 5:30 PM to 7:00 PM at 610 W Prince Rd — tour the space, picture your decor, and ask about open dates. Private tours also available by appointment."
-             data-es="Todos los martes de 5:30 PM a 7:00 PM en 610 W Prince Rd — recorre el salón, imagina tu decoración y consulta fechas disponibles. También ofrecemos citas privadas.">
-            Every Tuesday from 5:30 PM to 7:00 PM at 610 W Prince Rd — tour the space, picture your decor, and ask about open dates. Private tours also available by appointment.
-          </p>
-        </div>
-        <a href="#book" class="btn btn-gold" data-en="Reserve Your Tour Slot" data-es="Reservar Mi Visita">Reserve Your Tour Slot</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Guest Reviews -->
-  <section id="reviews" class="section">
-    <div class="section-header">
-      <span class="eyebrow" data-en="Loved By Tucson Families" data-es="Recomendado En Tucson">Loved By Tucson Families</span>
-      <h2 data-en="Rated 4.4 ★ Across 130+ Reviews" data-es="Calificado 4.4 ★ en 130+ Reseñas">Rated 4.4 ★ Across 130+ Reviews</h2>
-      <p data-en="Real praise from guests who celebrated their biggest milestones right here at Crystal Event Center."
-         data-es="Comentarios reales de invitados que celebraron sus momentos más especiales en Crystal Event Center.">
-        Real praise from guests who celebrated their biggest milestones right here at Crystal Event Center.
-      </p>
-    </div>
-
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>"Super clean, elegant, and spacious ballroom. Our guests kept complimenting how gorgeous the venue looked all night long."</p>
-        <div class="reviewer">Tucson Wedding Guest • Google Review</div>
-      </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>"Wonderful place for a Quinceañera! Plenty of room for dining and dancing, and the secure parking made it so easy for our whole family."</p>
-        <div class="reviewer">Local Family Celebration • Verified Review</div>
-      </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>"Easy location right on Prince Rd, very welcoming atmosphere, and flexible setup for our community event. Highly recommend touring on Tuesday!"</p>
-        <div class="reviewer">Event Organizer • Tucson, AZ</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Booking & Contact -->
-  <section id="book" class="booking-section">
-    <div class="section">
-      <div class="section-header">
-        <span class="eyebrow" data-en="Reserve Your Date" data-es="Reserva Tu Fecha">Reserve Your Date</span>
-        <h2 data-en="Check Availability & Book a Tour" data-es="Consulta Disponibilidad y Agenda Tu Visita">Check Availability & Book a Tour</h2>
-        <p data-en="Weekend dates in Tucson fill quickly. Send your preferred date below and our team will reply promptly with availability and package details."
-           data-es="Las fechas de fin de semana en Tucson se llenan rápido. Envíanos tu fecha y te responderemos con disponibilidad y paquetes.">
-          Weekend dates in Tucson fill quickly. Send your preferred date below and our team will reply promptly with availability and package details.
+        <p data-en="Select an occasion below to see how Crystal Event Center transforms effortlessly around your guests, decor, and late-evening schedule."
+           data-es="Selecciona un evento para ver cómo Crystal Event Center se transforma para tus invitados, decoración y horario nocturno.">
+          Select an occasion below to see how Crystal Event Center transforms effortlessly around your guests, decor, and late-evening schedule.
         </p>
       </div>
 
-      <div class="booking-grid">
-        <div class="info-card">
-          <h3 class="serif" style="font-size: 30px; color: #fff; margin-bottom: 8px;">Crystal Event Center</h3>
-          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;"
-             data-en="Serving Tucson, AZ with elegance, warmth, and unforgettable celebrations."
-             data-es="Sirviendo a Tucson, AZ con elegancia, calidez y celebraciones inolvidables.">
-            Serving Tucson, AZ with elegance, warmth, and unforgettable celebrations.
-          </p>
+      <div class="exp-grid reveal">
+        <div class="exp-list">
+          <div class="exp-item active" onclick="selectExp(0, this)">
+            <div class="exp-row">
+              <div><span class="exp-num">01</span><span class="exp-title" data-en="Weddings & Receptions" data-es="Bodas y Recepciones">Weddings & Receptions</span></div>
+              <span class="exp-arrow">→</span>
+            </div>
+            <div class="exp-body" data-en="Walk into a spotless, luminous ballroom framed by sparkling crystal chandeliers. Generous floor plans accommodate grand dining, a sweetheart table, live music or DJ, and dancing late into the night."
+                 data-es="Entra a un salón impecable iluminado por candelabros de cristal. Espacio ideal para banquete completo, mesa principal, música en vivo o DJ y baile hasta tarde.">
+              Walk into a spotless, luminous ballroom framed by sparkling crystal chandeliers. Generous floor plans accommodate grand dining, a sweetheart table, live music or DJ, and dancing late into the night.
+            </div>
+          </div>
 
-          <div class="info-item">
-            <div class="info-label" data-en="Location" data-es="Dirección">Location</div>
-            <div class="info-value">610 W Prince Rd, Tucson, AZ 85705</div>
+          <div class="exp-item" onclick="selectExp(1, this)">
+            <div class="exp-row">
+              <div><span class="exp-num">02</span><span class="exp-title" data-en="Quinceañeras & Sweet 16s" data-es="Quinceañeras y Sweet 16">Quinceañeras & Sweet 16s</span></div>
+              <span class="exp-arrow">→</span>
+            </div>
+            <div class="exp-body" data-en="A breathtaking backdrop for her grand entrance, waltz, and court of honor — designed to look magazine-worthy in every photograph and highlight reel."
+                 data-es="Un escenario deslumbrante para su gran entrada, vals y chambelanes — diseñado para lucir espectacular en cada foto y video.">
+              A breathtaking backdrop for her grand entrance, waltz, and court of honor — designed to look magazine-worthy in every photograph and highlight reel.
+            </div>
           </div>
-          <div class="info-item">
-            <div class="info-label" data-en="Open House Tours" data-es="Visitas Abiertas">Open House Tours</div>
-            <div class="info-value" data-en="Tuesdays • 5:30 PM – 7:00 PM (or by appointment)" data-es="Martes • 5:30 PM – 7:00 PM (o con cita previa)">Tuesdays • 5:30 PM – 7:00 PM (or by appointment)</div>
+
+          <div class="exp-item" onclick="selectExp(2, this)">
+            <div class="exp-row">
+              <div><span class="exp-num">03</span><span class="exp-title" data-en="Private Parties & Milestones" data-es="Fiestas Privadas y Aniversarios">Private Parties & Milestones</span></div>
+              <span class="exp-arrow">→</span>
+            </div>
+            <div class="exp-body" data-en="Anniversaries, milestone birthdays, baby showers, and family reunions with private secure parking right on W Prince Rd so every guest arrives stress-free."
+                 data-es="Aniversarios, cumpleaños, baby showers y reuniones familiares con estacionamiento privado y seguro en W Prince Rd.">
+              Anniversaries, milestone birthdays, baby showers, and family reunions with private secure parking right on W Prince Rd so every guest arrives stress-free.
+            </div>
           </div>
-          <div class="info-item">
-            <div class="info-label" data-en="Direct Email" data-es="Correo Directo">Direct Email</div>
-            <div class="info-value"><a href="mailto:crystaleventcenter@gmail.com" style="color: var(--gold-light);">crystaleventcenter@gmail.com</a></div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Facebook</div>
-            <div class="info-value">
-              <a href="https://www.facebook.com/crystaleventcenter" target="_blank" rel="noopener" style="color: var(--gold-light);">
-                facebook.com/crystaleventcenter ↗
-              </a>
+
+          <div class="exp-item" onclick="selectExp(3, this)">
+            <div class="exp-row">
+              <div><span class="exp-num">04</span><span class="exp-title" data-en="Corporate & Community Galas" data-es="Galas Corporativas y Comunitarias">Corporate & Community Galas</span></div>
+              <span class="exp-arrow">→</span>
+            </div>
+            <div class="exp-body" data-en="Holiday banquets, awards dinners, wellness expos, and Tucson community gatherings with flexible layouts and welcoming on-site hospitality."
+                 data-es="Cenas de gala, premiaciones, exposiciones y eventos comunitarios en Tucson con distribución flexible y atención impecable.">
+              Holiday banquets, awards dinners, wellness expos, and Tucson community gatherings with flexible layouts and welcoming on-site hospitality.
             </div>
           </div>
         </div>
 
-        <div class="form-card">
-          <form id="inquiryForm" onsubmit="handleInquiry(event)">
-            <div class="form-grid">
-              <div class="field">
-                <label for="name" data-en="Your Full Name *" data-es="Tu Nombre Completo *">Your Full Name *</label>
-                <input id="name" type="text" required placeholder="Maria Rodriguez" />
+        <div class="exp-visual">
+          <img id="expPhoto" src="wedding-setup.jpg" alt="Crystal Event Center Tucson" />
+          <div class="exp-caption">
+            <strong id="expCapTitle">Weddings & Receptions</strong>
+            <span id="expCapMeta">Up to 300 Guests • Late Hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Interactive Ballroom Atmosphere & Guest Configurator -->
+  <section id="atmosphere" class="mood-section">
+    <div class="container reveal">
+      <div class="mood-stage">
+        <div class="mood-photo-wrap mood-gold" id="moodWrap">
+          <img src="dancefloor-gala.jpg" alt="Ballroom lighting atmosphere preview" />
+          <div class="mood-tint"></div>
+        </div>
+
+        <div class="mood-controls">
+          <span class="eyebrow-gold" data-en="Interactive Venue Preview" data-es="Vista Previa Interactiva">Interactive Venue Preview</span>
+          <h2 data-en="Preview Your <em>Atmosphere</em>" data-es="Imagina Tu <em>Ambiente</em>">Preview Your <em>Atmosphere</em></h2>
+          <p data-en="Test how different lighting palettes transform the ballroom for your celebration, and dial in your estimated guest count below."
+             data-es="Prueba cómo diferentes tonos de iluminación transforman el salón para tu fiesta y ajusta la cantidad de invitados.">
+            Test how different lighting palettes transform the ballroom for your celebration, and dial in your estimated guest count below.
+          </p>
+
+          <div class="mood-btns">
+            <button class="mood-btn active" onclick="setMood('mood-gold', this)">
+              <span class="swatch" style="background: #E8CFA0;"></span> Champagne Gold
+            </button>
+            <button class="mood-btn" onclick="setMood('mood-rose', this)">
+              <span class="swatch" style="background: #F48FB1;"></span> Rose Quartz
+            </button>
+            <button class="mood-btn" onclick="setMood('mood-midnight', this)">
+              <span class="swatch" style="background: #60A5FA;"></span> Midnight Crystal
+            </button>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-top">
+              <span data-en="Estimated Guest Count" data-es="Invitados Estimados">Estimated Guest Count</span>
+              <strong id="guestDisplay">150 Guests</strong>
+            </div>
+            <input type="range" id="guestSlider" min="50" max="300" step="10" value="150" oninput="updateGuests(this.value)" />
+            <div class="layout-note" id="layoutNote">Recommended: 15–19 Round Banquet Tables + Full Center Dance Floor</div>
+          </div>
+
+          <a href="#reserve" class="btn-luxe" style="align-self: flex-start;" data-en="Lock In Your Date" data-es="Apartar Mi Fecha">Lock In Your Date</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Editorial Bento Gallery -->
+  <section id="gallery" class="gallery-section">
+    <div class="container reveal">
+      <div style="text-align: center; margin-bottom: 44px;">
+        <span class="eyebrow-gold" data-en="Visual Showcase" data-es="Galería del Salón">Visual Showcase</span>
+        <h2 style="font-family: var(--serif); font-size: clamp(34px, 4.5vw, 54px); font-weight: 400;"
+            data-en="Every Detail, <em>Elevated</em>" data-es="Cada Detalle, <em>Elevado</em>">
+          Every Detail, <em>Elevated</em>
+        </h2>
+      </div>
+
+      <div class="bento">
+        <div class="bento-card tall" onclick="openLightbox('hero-ballroom.jpg')">
+          <img src="hero-ballroom.jpg" alt="Grand Crystal Ballroom" />
+          <div class="bento-label">Grand Crystal Ballroom</div>
+        </div>
+        <div class="bento-card" onclick="openLightbox('champagne-toast.jpg')">
+          <img src="champagne-toast.jpg" alt="Candlelit Champagne Service" />
+          <div class="bento-label">Candlelit Reception Details</div>
+        </div>
+        <div class="bento-card" onclick="openLightbox('wedding-setup.jpg')">
+          <img src="wedding-setup.jpg" alt="Luxury Banquet Table Setting" />
+          <div class="bento-label">Bespoke Banquet Seating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Expanded venue photo" />
+  </div>
+
+  <!-- 8. Tuesday Open House + Live Countdown -->
+  <section id="openhouse" class="openhouse-band">
+    <div class="container reveal">
+      <div class="oh-grid">
+        <div>
+          <span class="eyebrow-gold" data-en="Walk The Space In Person" data-es="Conoce El Salón En Persona">Walk The Space In Person</span>
+          <h2 data-en="Tuesday Open House<br/><em>5:30 PM – 7:00 PM</em>" data-es="Casa Abierta Los Martes<br/><em>5:30 PM – 7:00 PM</em>">
+            Tuesday Open House<br/><em>5:30 PM – 7:00 PM</em>
+          </h2>
+          <p style="color: var(--ink-muted); font-size: 14.5px; line-height: 1.8; max-width: 520px; margin-bottom: 28px;"
+             data-en="Visit us at 610 W Prince Rd in Tucson every Tuesday evening to walk the ballroom, visualize your setup, and check open weekend dates. Private tours also available by appointment."
+             data-es="Visítanos en 610 W Prince Rd en Tucson todos los martes para recorrer el salón, imaginar tu decoración y ver fechas disponibles. También atendemos con cita privada.">
+            Visit us at 610 W Prince Rd in Tucson every Tuesday evening to walk the ballroom, visualize your setup, and check open weekend dates. Private tours also available by appointment.
+          </p>
+          <a href="#reserve" class="btn-luxe" data-en="RSVP For Tuesday Tour" data-es="Confirmar Visita del Martes">RSVP For Tuesday Tour</a>
+        </div>
+
+        <div>
+          <div style="font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px;"
+               data-en="Countdown To Next Open House (Tucson Time)" data-es="Cuenta Regresiva Para La Próxima Casa Abierta">
+            Countdown To Next Open House (Tucson Time)
+          </div>
+          <div class="countdown">
+            <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Min</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Sec</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Guest Reviews -->
+  <section class="reviews-band">
+    <div class="container reveal">
+      <span class="eyebrow-dark" data-en="4.4 ★ Across 130+ Tucson Reviews" data-es="4.4 ★ en 130+ Reseñas en Tucson">4.4 ★ Across 130+ Tucson Reviews</span>
+      <h2 style="font-family: var(--serif); font-size: clamp(34px, 4.5vw, 54px); font-weight: 400; color: var(--ink-dark);"
+          data-en="Words From Our <em>Guests</em>" data-es="Palabras de Nuestros <em>Invitados</em>">
+        Words From Our <em>Guests</em>
+      </h2>
+
+      <div class="quotes-grid">
+        <div class="quote-col">
+          <div class="quote-stars">★★★★★</div>
+          <blockquote>"Spotless, elegant, and spacious. Every single guest kept telling us how breathtaking the ballroom looked all night."</blockquote>
+          <div class="quote-author">Tucson Wedding Reception • Verified Review</div>
+        </div>
+        <div class="quote-col">
+          <div class="quote-stars">★★★★★</div>
+          <blockquote>"A dream venue for our daughter's Quinceañera — huge dance floor, warm atmosphere, and secure parking right on-site."</blockquote>
+          <div class="quote-author">Local Family Celebration • Tucson, AZ</div>
+        </div>
+        <div class="quote-col">
+          <div class="quote-stars">★★★★★</div>
+          <blockquote>"Easy to find on W Prince Rd, super clean interior, and flexible setup for our evening gathering. Worth touring on Tuesday."</blockquote>
+          <div class="quote-author">Community Event Host • Google Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Reserve & Location Map -->
+  <section id="reserve" class="book-section">
+    <div class="container reveal">
+      <div class="book-grid">
+        <div>
+          <span class="eyebrow-gold" data-en="Private Inquiries" data-es="Consultas Privadas">Private Inquiries</span>
+          <h2 style="font-family: var(--serif); font-size: clamp(36px, 4.8vw, 56px); font-weight: 400; line-height: 1.05; margin-bottom: 16px;"
+              data-en="Reserve Your<br/><em>Date</em> In Tucson" data-es="Reserva Tu<br/><em>Fecha</em> En Tucson">
+            Reserve Your<br/><em>Date</em> In Tucson
+          </h2>
+          <p style="font-size: 14px; color: var(--ink-muted); line-height: 1.8;"
+             data-en="Prime Friday and Saturday dates book months ahead. Send your preferred date and guest count, and our team will reply promptly with availability."
+             data-es="Los viernes y sábados se reservan con meses de anticipación. Envíanos tu fecha y cantidad de invitados para confirmar disponibilidad.">
+            Prime Friday and Saturday dates book months ahead. Send your preferred date and guest count, and our team will reply promptly with availability.
+          </p>
+
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span>Address</span>
+              <strong>610 W Prince Rd, Tucson, AZ 85705</strong>
+            </div>
+            <div class="contact-row">
+              <span>Open House</span>
+              <strong>Tuesdays, 5:30 PM – 7:00 PM</strong>
+            </div>
+            <div class="contact-row">
+              <span>Email</span>
+              <a href="mailto:crystaleventcenter@gmail.com" style="color: var(--gold-bright);">crystaleventcenter@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <span>Facebook</span>
+              <a href="https://www.facebook.com/crystaleventcenter" target="_blank" rel="noopener" style="color: var(--gold-bright);">@crystaleventcenter ↗</a>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=610+W+Prince+Rd,+Tucson,+AZ+85705&output=embed"
+              title="Crystal Event Center Tucson Map">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <form onsubmit="submitBooking(event)">
+            <div class="form-2col">
+              <div class="f-group">
+                <label for="bName" data-en="Full Name *" data-es="Nombre Completo *">Full Name *</label>
+                <input id="bName" type="text" required placeholder="Elena Morales" />
               </div>
-              <div class="field">
-                <label for="phone" data-en="Phone Number *" data-es="Teléfono *">Phone Number *</label>
-                <input id="phone" type="tel" required placeholder="(520) 555-0194" />
+              <div class="f-group">
+                <label for="bPhone" data-en="Phone Number *" data-es="Teléfono *">Phone Number *</label>
+                <input id="bPhone" type="tel" required placeholder="(520) 555-0194" />
               </div>
-              <div class="field">
-                <label for="eventType" data-en="Event Type *" data-es="Tipo de Evento *">Event Type *</label>
-                <select id="eventType" required>
+              <div class="f-group">
+                <label for="bType" data-en="Occasion *" data-es="Tipo de Evento *">Occasion *</label>
+                <select id="bType" required>
                   <option value="Wedding / Reception">Wedding / Reception</option>
                   <option value="Quinceañera / Sweet 16">Quinceañera / Sweet 16</option>
-                  <option value="Birthday / Private Party">Birthday / Private Party</option>
-                  <option value="Corporate / Community Event">Corporate / Community Event</option>
+                  <option value="Private Celebration">Private Celebration</option>
+                  <option value="Corporate / Community Gala">Corporate / Community Gala</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="eventDate" data-en="Preferred Date" data-es="Fecha Deseada">Preferred Date</label>
-                <input id="eventDate" type="date" />
+              <div class="f-group">
+                <label for="bDate" data-en="Preferred Date (MM/DD/YYYY)" data-es="Fecha Deseada (MM/DD/AAAA)">Preferred Date (MM/DD/YYYY)</label>
+                <input id="bDate" type="text" placeholder="e.g. 05/16/2027" />
               </div>
-              <div class="field full">
-                <label for="guests" data-en="Estimated Guest Count" data-es="Cantidad Aproximada de Invitados">Estimated Guest Count</label>
-                <select id="guests">
+              <div class="f-group full">
+                <label for="bGuests" data-en="Estimated Guests" data-es="Invitados Aproximados">Estimated Guests</label>
+                <select id="bGuests">
                   <option value="50 - 100 Guests">50 – 100 Guests</option>
-                  <option value="100 - 150 Guests">100 – 150 Guests</option>
-                  <option value="150 - 250 Guests">150 – 250 Guests</option>
+                  <option value="100 - 175 Guests" selected>100 – 175 Guests</option>
+                  <option value="175 - 250 Guests">175 – 250 Guests</option>
                   <option value="250+ Guests">250+ Guests</option>
                 </select>
               </div>
-              <div class="field full">
-                <label for="notes" data-en="Tell Us About Your Event" data-es="Cuéntanos Sobre Tu Evento">Tell Us About Your Event</label>
-                <textarea id="notes" rows="3" placeholder="Any questions about packages, decor, or scheduling a tour..."></textarea>
+              <div class="f-group full">
+                <label for="bNotes" data-en="Your Vision & Questions" data-es="Tu Visión y Preguntas">Your Vision & Questions</label>
+                <textarea id="bNotes" rows="3" placeholder="Tell us about your event, preferred tour time, or package questions..."></textarea>
               </div>
-              <div class="field full">
-                <button type="submit" class="btn btn-gold" style="width: 100%; padding: 15px;" data-en="Check Availability Now" data-es="Consultar Disponibilidad Ahora">
-                  Check Availability Now
+              <div class="f-group full">
+                <button type="submit" class="btn-luxe" style="width: 100%; padding: 16px;" data-en="Request Availability & Pricing" data-es="Solicitar Disponibilidad y Precios">
+                  Request Availability & Pricing
                 </button>
               </div>
             </div>
-            <div id="formSuccess" class="form-success">
-              ✓ Thank you! Your inquiry for <strong id="confirmType"></strong> has been received. Our Crystal Event Center team will reach out shortly to confirm availability and schedule your tour!
+            <div class="success-toast" id="successToast">
+              ✦ Thank you! Your inquiry for <strong id="toastType"></strong> has been received. Our Crystal Event Center team in Tucson will reply shortly to confirm date availability and your private tour.
             </div>
           </form>
         </div>
@@ -842,25 +1319,155 @@
   </section>
 
   <footer>
-    <p>© 2026 <strong>Crystal Event Center</strong> • 610 W Prince Rd, Tucson, AZ 85705 • <a href="https://www.facebook.com/crystaleventcenter" target="_blank" rel="noopener">Facebook</a></p>
+    Crystal Event Center • 610 W Prince Rd, Tucson, AZ 85705 • <a href="https://www.facebook.com/crystaleventcenter" target="_blank" rel="noopener">Facebook</a>
   </footer>
 
   <script>
+    // 1. Preloader curtain reveal
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('done');
+      }, 720);
+    });
+
+    // 2. Sticky glass navbar on scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // 3. Subtle luxury gold crystal dust canvas in Hero
+    const canvas = document.getElementById('sparkleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.5,
+        vy: -(Math.random() * 0.28 + 0.08),
+        vx: (Math.random() - 0.5) * 0.16,
+        alpha: Math.random() * 0.65 + 0.15,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+    function animateSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.pulse += 0.02;
+        if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+        const a = p.alpha * (0.55 + 0.45 * Math.sin(p.pulse));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 207, 160, ${a.toFixed(3)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateSparkles);
+    }
+    animateSparkles();
+
+    // 4. Interactive Occasions switcher
+    const expData = [
+      { img: 'wedding-setup.jpg', title: 'Weddings & Receptions', meta: 'Up to 300 Guests • Late Hours' },
+      { img: 'dancefloor-gala.jpg', title: 'Quinceañeras & Sweet 16s', meta: 'Grand Stage • Dance Floor' },
+      { img: 'champagne-toast.jpg', title: 'Private Parties & Milestones', meta: 'Custom Layouts • Secure Parking' },
+      { img: 'hero-ballroom.jpg', title: 'Corporate & Community Galas', meta: 'Full Ballroom • Central Tucson' },
+    ];
+    function selectExp(idx, el) {
+      document.querySelectorAll('.exp-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+      const d = expData[idx];
+      const img = document.getElementById('expPhoto');
+      img.style.opacity = '0.35';
+      setTimeout(() => {
+        img.src = d.img;
+        document.getElementById('expCapTitle').textContent = d.title;
+        document.getElementById('expCapMeta').textContent = d.meta;
+        img.style.opacity = '1';
+      }, 180);
+    }
+
+    // 5. Interactive Ballroom Lighting Mood + Guest Slider
+    function setMood(cls, btn) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const wrap = document.getElementById('moodWrap');
+      wrap.className = 'mood-photo-wrap ' + cls;
+    }
+    function updateGuests(val) {
+      document.getElementById('guestDisplay').textContent = val + ' Guests';
+      const tables = Math.ceil(val / 8);
+      let note = `Recommended: ${tables} Round Banquet Tables + Full Center Dance Floor`;
+      if (val >= 240) note = `Grand Ballroom Layout: ${tables} Banquet Tables + Main Stage & Open Dance Floor`;
+      else if (val <= 90) note = `Intimate Lounge & Dining: ${tables} Banquet Tables + Dedicated Cocktail Area`;
+      document.getElementById('layoutNote').textContent = note;
+    }
+
+    // 6. Fullscreen Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    // 7. Live Countdown to Next Tuesday 5:30 PM (Tucson UTC-7)
+    function updateCountdown() {
+      const nowUtc = new Date();
+      // Tucson AZ is UTC-7 year-round (no DST)
+      const azOffsetMs = -7 * 3600 * 1000;
+      const azNow = new Date(nowUtc.getTime() + azOffsetMs);
+      const target = new Date(azNow.getTime());
+      const day = azNow.getUTCDay(); // 2 = Tuesday
+      let daysUntilTue = (2 - day + 7) % 7;
+      if (daysUntilTue === 0 && (azNow.getUTCHours() > 17 || (azNow.getUTCHours() === 17 && azNow.getUTCMinutes() >= 30))) {
+        daysUntilTue = 7;
+      }
+      target.setUTCDate(azNow.getUTCDate() + daysUntilTue);
+      target.setUTCHours(17, 30, 0, 0);
+      const diff = Math.max(0, target.getTime() - azNow.getTime());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 8. Bilingual EN / ES switcher
     function setLang(lang, btn) {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lang-pill button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('[data-en]').forEach(el => {
         el.innerHTML = el.getAttribute('data-' + lang);
       });
     }
 
-    function handleInquiry(e) {
+    // 9. Form confirmation
+    function submitBooking(e) {
       e.preventDefault();
-      const type = document.getElementById('eventType').value;
-      document.getElementById('confirmType').textContent = type;
-      document.getElementById('formSuccess').style.display = 'block';
+      document.getElementById('toastType').textContent = document.getElementById('bType').value;
+      document.getElementById('successToast').style.display = 'block';
       e.target.reset();
     }
+
+    // 10. Scroll reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
